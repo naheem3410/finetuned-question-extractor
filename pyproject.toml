@@ -20,3 +20,9 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
 ]
+run = [
+    "pydantic>=2.14.4",
+]
+
+[tool.uv]
+default-groups = ["dev", "run"]
