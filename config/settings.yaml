@@ -1,0 +1,41 @@
+# Default settings. Every value can be changed here or on the command line.
+# Folders are relative to the place where the command is started.
+
+input_dir: input
+output_dir: output
+report_dir: reports
+
+ocr:
+  name: paddleocr
+  options:
+    lang: en
+
+model:
+  name: ollama
+  options:
+    model: qwen2.5:7b-instruct-q4_K_M
+    host: http://localhost:11434
+    temperature: 0.0
+    num_ctx: 8192
+
+finder:
+  use_model_check: true
+
+cutter:
+  max_chars: 6000
+  context_chars: 600
+
+checks:
+  enabled:
+    - json_opens
+    - schema
+    - copied_text
+    - latex_closed
+
+pdf:
+  min_text_chars: 40
+  render_scale: 2.0
+
+logging:
+  level: INFO
+  file: logs/json_extractor.log

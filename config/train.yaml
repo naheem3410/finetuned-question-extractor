@@ -1,0 +1,20 @@
+# Training settings for a QLoRA run. Used by: json-extractor train --config config/train.yaml
+
+base_model: unsloth/Qwen2.5-7B-Instruct-bnb-4bit
+train_file: data/train.jsonl
+validation_file: data/validation.jsonl
+output_dir: models/model-v1
+
+max_seq_length: 4096
+lora_r: 16
+lora_alpha: 16
+lora_dropout: 0.0
+
+learning_rate: 0.0002
+epochs: 1
+batch_size: 2
+grad_accum: 4
+warmup_ratio: 0.1
+weight_decay: 0.001
+seed: 3407
+logging_steps: 5

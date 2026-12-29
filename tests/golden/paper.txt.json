@@ -1,0 +1,62 @@
+{
+  "source_file": "paper.txt",
+  "questions": [
+    {
+      "question_number": "1",
+      "question_text": "Solve x squared equals 4.",
+      "answer_choices": [],
+      "tables": [],
+      "diagrams": [],
+      "explanation": null,
+      "subject": null,
+      "topic": null,
+      "exam_name": null,
+      "exam_year": null,
+      "exam_level": null,
+      "marks": null,
+      "difficulty": null,
+      "answer_in_text": null,
+      "model_answer": null,
+      "answers_agree": null,
+      "passed_checks": true
+    },
+    {
+      "question_number": "2",
+      "question_text": "What is the capital of France? Name the city.",
+      "answer_choices": [],
+      "tables": [],
+      "diagrams": [],
+      "explanation": null,
+      "subject": null,
+      "topic": null,
+      "exam_name": null,
+      "exam_year": null,
+      "exam_level": null,
+      "marks": null,
+      "difficulty": null,
+      "answer_in_text": null,
+      "model_answer": null,
+      "answers_agree": null,
+      "passed_checks": true
+    },
+    {
+      "question_number": "3",
+      "question_text": "List two primes.",
+      "answer_choices": [],
+      "tables": [],
+      "diagrams": [],
+      "explanation": null,
+      "subject": null,
+      "topic": null,
+      "exam_name": null,
+      "exam_year": null,
+      "exam_level": null,
+      "marks": null,
+      "difficulty": null,
+      "answer_in_text": null,
+      "model_answer": null,
+      "answers_agree": null,
+      "passed_checks": true
+    }
+  ]
+}

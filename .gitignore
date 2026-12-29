@@ -4,7 +4,56 @@ __pycache__/
 build/
 dist/
 wheels/
-*.egg-info
+*.egg-info/
 
 # Virtual environments
-.venv
+.venv/
+venv/
+
+# Tool caches and test output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Tool input, output and run files (folders from config/settings.yaml)
+/input/
+/output/
+/reports/
+/logs/
+*.log
+
+# Training data and trained models (large, and may hold client text)
+/data/
+/models/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+*.bin
+/checkpoints/
+/outputs/
+/unsloth_compiled_cache/
+
+# Secrets and local settings
+.env
+.env.*
+*.local.yaml
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Notebooks (excluded for now)
+/notebooks/

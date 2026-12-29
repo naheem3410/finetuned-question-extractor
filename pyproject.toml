@@ -1,7 +1,7 @@
 [project]
 name = "json-extractor"
 version = "0.1.0"
-description = "Add your description here"
+description = "Turns exam past question files into structured JSON, with a fine-tuned local model."
 readme = "README.md"
 authors = [
     { name = "Naheem Quadri", email = "naheemquadri3410@gmail.com" }
@@ -19,10 +19,49 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
 ]
 run = [
     "pydantic>=2.14.4",
+    "pyyaml>=6.0",
+    "python-docx>=1.2.0",
+    "pypdf>=7.3.0",
+    "pypdfium2>=5.0.0",
+    "pillow>=11.0.0",
+]
+ocr = [
+    "paddleocr>=3.0.0",
+    "paddlepaddle>=3.0.0",
+]
+hf = [
+    "transformers>=4.57.0",
+    "accelerate>=1.0.0",
+    "bitsandbytes>=0.45.0",
+    "peft>=0.14.0",
+]
+train = [
+    "unsloth",
+    "trl==0.22.2",
+    "transformers==4.57.6",
+    "datasets>=3.0.0",
+    "peft>=0.14.0",
+    "bitsandbytes>=0.45.0",
+    "accelerate>=1.0.0",
 ]
 
 [tool.uv]
 default-groups = ["dev", "run"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not real_model'"
+markers = [
+    "real_model: talks to a real local model (Ollama). Run with -m real_model.",
+]
+
+[tool.coverage.run]
+source = ["json_extractor"]
+omit = [
+    "*/model/transformers_model.py",
+    "*/training/trainer.py",
+]
