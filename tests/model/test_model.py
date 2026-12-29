@@ -72,13 +72,11 @@ def test_extractor_turns_a_model_error_into_an_error_record() -> None:
     assert output.error == "down"
 
 
-def test_messages_include_the_header_only_when_there_is_one() -> None:
-    """The user message holds the header and the questions."""
-    with_header = build_messages(Piece(index=0, text="1. Q", context="WAEC 2019"))
-    without = build_messages(Piece(index=0, text="1. Q"))
-    assert with_header[0].role == "system"
-    assert "Exam header:\nWAEC 2019" in with_header[1].content
-    assert without[1].content == "Questions:\n1. Q"
+def test_messages_hold_the_system_prompt_and_the_questions() -> None:
+    """The user message is the questions text and nothing else."""
+    messages = build_messages(Piece(index=0, text="1. Q"))
+    assert messages[0].role == "system"
+    assert messages[1].content == "Questions:\n1. Q"
 
 
 def test_boundary_messages_number_lines_from_one() -> None:

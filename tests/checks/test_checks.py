@@ -50,7 +50,7 @@ def test_validate_item_returns_a_question_or_reasons() -> None:
 
 def test_copied_text_passes_exact_copies() -> None:
     """Text taken from the source passes, whatever the line breaks."""
-    subject = CheckSubject(item=_item(marks=2, exam_year=2019), original_text=SOURCE)
+    subject = CheckSubject(item=_item(marks=2), original_text=SOURCE)
     assert CopiedTextCheck().run(subject).passed
 
 

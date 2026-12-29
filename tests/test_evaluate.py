@@ -43,7 +43,7 @@ def test_a_wrong_field_lowers_only_that_field(tmp_path: Path) -> None:
     result = evaluate(gold, pred)
     assert result.per_field["question_text"] == 0.0
     assert result.per_field["question_number"] == 1.0
-    assert 0.9 < result.field_accuracy < 1.0
+    assert 0.8 < result.field_accuracy < 1.0
 
 
 def test_missing_prediction_file_and_missing_questions_count_as_wrong(tmp_path: Path) -> None:

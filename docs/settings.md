@@ -71,8 +71,6 @@ The cutter cuts only where a question starts, so no question is split.
 | Setting | Shortcut | Meaning |
 |---|---|---|
 | `max_chars` | `--max-chars` | Largest piece. A single question longer than this is kept whole. |
-| `context_chars` | | How much of the text before question 1 (title, year, level) is sent with every piece. |
-
 ## checks (rule based tests on the output)
 
 `enabled` lists the checks to run, in order. Shortcut: `--checks json_opens,schema`.
@@ -81,7 +79,7 @@ The cutter cuts only where a question starts, so no question is split.
 |---|---|
 | `json_opens` | The model reply is valid JSON. Runs once per reply. |
 | `schema` | The question has only the agreed field names and the right kinds of value. |
-| `copied_text` | Question text, choices, tables, explanation, exam details and answer given in the text are found in the source. Formulas and markers like `[image 1]` may differ. Marks must be stated as marks. |
+| `copied_text` | Question text, choices, tables, explanation and answer given in the text are found in the source. Formulas and markers like `[image 1]` may differ. Marks must be stated as marks. |
 | `latex_closed` | Dollar signs, braces, `\left`/`\right` and `\begin`/`\end` are balanced. |
 
 Every question gets `passed_checks`: true only if all its question checks passed.

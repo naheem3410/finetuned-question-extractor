@@ -20,9 +20,6 @@ SCORED_FIELDS = (
     "explanation",
     "subject",
     "topic",
-    "exam_name",
-    "exam_year",
-    "exam_level",
     "marks",
     "answer_in_text",
 )

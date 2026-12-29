@@ -40,7 +40,7 @@ All settings are explained in `docs/settings.md`.
 ## Output
 
 Each question has these fields: `question_number`, `question_text`, `answer_choices`, `tables`,
-`diagrams`, `explanation`, `subject`, `topic`, `exam_name`, `exam_year`, `exam_level`, `marks`,
+`diagrams`, `explanation`, `subject`, `topic`, `marks`,
 `difficulty`, `answer_in_text`, `model_answer`, `answers_agree`, `passed_checks`.
 
 Missing facts are `null`. `tables`, `diagrams` and `answer_choices` are empty lists when there is

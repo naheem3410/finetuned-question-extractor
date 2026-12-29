@@ -17,9 +17,7 @@ def build_pipeline(settings: Settings) -> Pipeline:
     ocr = ocr_engines.create(settings.ocr.name, **settings.ocr.options)
     model = language_models.create(settings.model.name, **settings.model.options)
     finder = RuleQuestionFinder(model=model, use_model_check=settings.finder.use_model_check)
-    cutter = QuestionStartCutter(
-        max_chars=settings.cutter.max_chars, context_chars=settings.cutter.context_chars
-    )
+    cutter = QuestionStartCutter(max_chars=settings.cutter.max_chars)
     return Pipeline(
         loader=build_loader(ocr, settings.pdf),
         finder=finder,

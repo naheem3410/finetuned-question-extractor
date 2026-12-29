@@ -88,13 +88,14 @@ def test_a_section_can_change_just_one_value(tmp_path: Path) -> None:
     path = tmp_path / "settings.yaml"
     path.write_text("cutter:\n  max_chars: 100\n", encoding="utf-8")
     settings = load_settings(path)
-    assert (settings.cutter.max_chars, settings.cutter.context_chars) == (100, 600)
+    assert settings.cutter.max_chars == 100
+    assert settings.finder.use_model_check is True
 
 
 def test_override_without_a_section_in_the_file_works() -> None:
     """--max-chars style overrides do not need the section to exist in the file."""
     settings = load_settings(overrides={"cutter.max_chars": 50})
-    assert (settings.cutter.max_chars, settings.cutter.context_chars) == (50, 600)
+    assert settings.cutter.max_chars == 50
 
 
 def test_a_different_part_name_does_not_inherit_default_options() -> None:

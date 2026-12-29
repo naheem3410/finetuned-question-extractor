@@ -33,7 +33,6 @@ class CutterSettings(_Section):
     """How big the pieces sent to the model are."""
 
     max_chars: int = Field(default=6000, gt=0)
-    context_chars: int = Field(default=600, ge=0)
 
 
 class ChecksSettings(_Section):

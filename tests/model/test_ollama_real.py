@@ -25,8 +25,7 @@ def test_untouched_model_answers_a_small_piece() -> None:
     """The baseline model returns something the extractor can read or reject cleanly."""
     piece = Piece(
         index=0,
-        context="WAEC 2019 Mathematics",
-        text="1. What is 2 + 2?\nA. 3\nB. 4\nC. 5\nAnswer: B\n",
+        text="WAEC 2019 Mathematics\n\n1. What is 2 + 2?\nA. 3\nB. 4\nC. 5\nAnswer: B\n",
     )
     output = Extractor(OllamaModel(timeout=300)).extract(piece)
     print("RAW MODEL OUTPUT:", output.raw)

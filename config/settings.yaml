@@ -23,7 +23,6 @@ finder:
 
 cutter:
   max_chars: 6000
-  context_chars: 600
 
 checks:
   enabled:

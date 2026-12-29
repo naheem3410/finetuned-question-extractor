@@ -9,11 +9,10 @@ def _starts() -> list[int]:
     return [TEXT.index("1. First"), TEXT.index("2. Second"), TEXT.index("3. Third")]
 
 
-def test_small_text_becomes_one_piece_with_the_header_as_context() -> None:
-    """Everything fits in one piece, and the text before question 1 is the context."""
+def test_small_text_becomes_one_piece_without_the_header() -> None:
+    """Everything fits in one piece, and the text before question 1 is left out."""
     pieces = QuestionStartCutter().cut(TEXT, _starts())
     assert len(pieces) == 1
-    assert pieces[0].context == "EXAM 2019 HEADER"
     assert pieces[0].text.startswith("1. First question")
     assert pieces[0].text.endswith("3. Third question")
 
@@ -34,20 +33,12 @@ def test_a_question_longer_than_the_limit_is_not_split() -> None:
     assert len(pieces[0].text) > 50
 
 
-def test_context_is_limited_in_length() -> None:
-    """Only the first context_chars characters of the header are kept."""
-    text = "H" * 100 + "\n1. Q\n"
-    pieces = QuestionStartCutter(context_chars=10).cut(text, [text.index("1. Q")])
-    assert pieces[0].context == "H" * 10
-
-
 def test_without_starts_the_text_is_cut_between_lines() -> None:
     """With no known question start the cut falls on line breaks."""
     text = "\n".join(f"line {n}" for n in range(20))
     pieces = QuestionStartCutter(max_chars=40).cut(text, [])
     assert len(pieces) > 1
     assert "\n".join(p.text for p in pieces) == text
-    assert all(p.context == "" for p in pieces)
 
 
 def test_empty_text_gives_no_pieces() -> None:

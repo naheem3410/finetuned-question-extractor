@@ -12,8 +12,6 @@ _PLAIN_FIELDS = (
     "question_number",
     "question_text",
     "explanation",
-    "exam_name",
-    "exam_level",
     "answer_in_text",
 )
 
@@ -38,7 +36,7 @@ def _marks_in_source(value: str, source: str) -> bool:
 
 def _copied_values(item: dict[str, Any]) -> Iterator[tuple[str, str]]:
     """The fields that must be copies of the source, as (field name, text)."""
-    for key in (*_PLAIN_FIELDS, "exam_year", "marks"):
+    for key in (*_PLAIN_FIELDS, "marks"):
         text = _as_text(item.get(key))
         if text is not None:
             yield key, text

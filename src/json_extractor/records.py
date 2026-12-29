@@ -36,9 +36,6 @@ class Question(_Record):
     explanation: str | None = None
     subject: str | None = None
     topic: str | None = None
-    exam_name: str | None = None
-    exam_year: int | None = None
-    exam_level: str | None = None
     marks: int | float | None = None
     difficulty: Literal["easy", "medium", "hard"] | None = None
     answer_in_text: str | None = None
@@ -72,7 +69,6 @@ class Piece(_Record):
 
     index: int
     text: str
-    context: str = ""
 
 
 class PieceOutput(_Record):
